@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useRef } from "react";
-import { useScroll, useTransform, motion, MotionValue } from "framer-motion";
+import { useTransform, motion, MotionValue } from "framer-motion";
+import { useScrollProgress } from "@/hooks/use-scroll-progress";
 
 export const ContainerScroll = ({
   titleComponent,
@@ -11,7 +12,7 @@ export const ContainerScroll = ({
   children: React.ReactNode;
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: containerRef });
+  const scrollYProgress = useScrollProgress(containerRef, ["start end", "end end"]);
   const [isMobile, setIsMobile] = React.useState(false);
 
   React.useEffect(() => {
@@ -26,15 +27,15 @@ export const ContainerScroll = ({
 
   const rotate = useTransform(scrollYProgress, [0, 1], [20, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], scaleDimensions());
-  const translate = useTransform(scrollYProgress, [0, 1], [0, -100]);
+  const translate = useTransform(scrollYProgress, [0, 1], [60, 0]);
 
   return (
     <div
-      className="relative flex h-[52rem] items-center justify-center p-2 md:h-[68rem] md:p-20"
+      className="relative flex items-center justify-center px-3 py-16 md:px-20 md:py-28"
       ref={containerRef}
     >
       <div
-        className="relative w-full py-10 md:py-32"
+        className="relative w-full"
         style={{ perspective: "1000px" }}
       >
         <Header translate={translate} titleComponent={titleComponent} />
@@ -81,9 +82,9 @@ export const Card = ({
         boxShadow:
           "0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a, 0 233px 65px #00000003",
       }}
-      className="mx-auto -mt-12 h-[30rem] w-full max-w-5xl rounded-[30px] border-4 border-[var(--border)] bg-[var(--ink)] p-2 shadow-2xl md:h-[40rem] md:p-4"
+      className="mx-auto mt-10 aspect-video w-full max-w-6xl rounded-2xl border-4 border-[var(--border)] bg-[var(--ink)] p-1.5 shadow-2xl md:rounded-[30px] md:p-4"
     >
-      <div className="h-full w-full overflow-hidden rounded-2xl bg-[var(--surface)] md:rounded-2xl">
+      <div className="h-full w-full overflow-hidden rounded-lg bg-[var(--surface)] md:rounded-2xl">
         {children}
       </div>
     </motion.div>
