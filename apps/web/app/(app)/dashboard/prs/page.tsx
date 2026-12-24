@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { HorizonHero } from "@/components/motion/horizon-hero";
 import { SeverityBadge, StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { PullRequest, Severity } from "@/types";
@@ -70,10 +71,7 @@ export default function PRsPage() {
 
   return (
     <>
-      <div className="mb-6">
-        <h1 className="text-[28px] font-serif font-bold text-[var(--ink)]">PR Reviews</h1>
-        <p className="text-[14px] text-[var(--ink-4)] mt-1">All AI-reviewed pull requests</p>
-      </div>
+      <HorizonHero lines={["PR Reviews"]} subtitle="All AI-reviewed pull requests" />
 
       {/* Filters */}
       <div className="flex items-center gap-3 mb-4">
@@ -116,9 +114,10 @@ export default function PRsPage() {
             filtered.map((pr, i) => (
               <motion.div
                 key={pr.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: i * 0.04 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: (i % 6) * 0.04, duration: 0.4 }}
                 onClick={() => router.push(`/dashboard/prs/${pr.id}`)}
                 className="flex items-start gap-3 px-5 py-4 border-b border-[var(--surface)] last:border-0 hover:bg-[var(--surface)] transition-colors cursor-pointer"
               >

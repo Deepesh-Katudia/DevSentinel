@@ -1,6 +1,8 @@
 // apps/web/app/(app)/settings/page.tsx
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { HorizonHero } from "@/components/motion/horizon-hero";
+import { Reveal } from "@/components/motion/reveal";
 import { CreditCard, GitBranch, Bell, Shield, Building2 } from "lucide-react";
 
 const settingsSections = [
@@ -44,17 +46,16 @@ const settingsSections = [
 export default function SettingsPage() {
   return (
     <>
-      <div className="mb-6">
-        <h1 className="text-[28px] font-serif font-bold text-[var(--ink)]">Settings</h1>
-        <p className="text-[14px] text-[var(--ink-4)] mt-1">
-          Manage your organisation, integrations, and preferences
-        </p>
-      </div>
+      <HorizonHero
+        lines={["Settings"]}
+        subtitle="Manage your organisation, integrations, and preferences"
+      />
 
       <div className="grid grid-cols-2 gap-4">
-        {settingsSections.map((s) => (
-          <div
+        {settingsSections.map((s, i) => (
+          <Reveal
             key={s.title}
+            delay={(i % 2) * 0.1}
             className="bg-[#f2ece5] border border-[var(--border)] rounded-[10px] p-6 shadow-sm flex flex-col gap-3"
           >
             <div className="w-9 h-9 bg-[var(--ink)] rounded-lg flex items-center justify-center">
@@ -67,7 +68,7 @@ export default function SettingsPage() {
             <Button variant="outline" size="sm" asChild>
               <Link href={s.href}>{s.action}</Link>
             </Button>
-          </div>
+          </Reveal>
         ))}
       </div>
 

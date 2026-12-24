@@ -1,6 +1,8 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { HorizonHero } from "@/components/motion/horizon-hero";
+import { Reveal } from "@/components/motion/reveal";
 import {
   Download, GitBranch, Plus, X, ChevronDown, ChevronRight,
   Star, AlertTriangle, GitPullRequest, Users, Package, RefreshCw, Clock,
@@ -501,25 +503,23 @@ export default function ReposPage() {
   return (
     <>
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-[28px] font-serif font-bold text-[var(--ink)]">Repo&apos;s</h1>
-          <p className="text-[14px] text-[var(--ink-4)] mt-1">
-            Weekly AI-generated team quality report
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" className="gap-1.5">
-            <Download size={12} /> Export CSV
-          </Button>
-          {isAdmin && (
-            <Button size="sm" onClick={handleGenerate} disabled={triggering} className="gap-1.5">
-              <RefreshCw size={12} className={triggering ? "animate-spin" : ""} />
-              {triggering ? "Generating…" : "Generate now"}
+      <HorizonHero
+        lines={["Repo's"]}
+        subtitle="Weekly AI-generated team quality report"
+        actions={
+          <>
+            <Button variant="outline" size="sm" className="gap-1.5">
+              <Download size={12} /> Export CSV
             </Button>
-          )}
-        </div>
-      </div>
+            {isAdmin && (
+              <Button size="sm" onClick={handleGenerate} disabled={triggering} className="gap-1.5">
+                <RefreshCw size={12} className={triggering ? "animate-spin" : ""} />
+                {triggering ? "Generating…" : "Generate now"}
+              </Button>
+            )}
+          </>
+        }
+      />
 
       {/* No report yet */}
       {!report && (
@@ -547,14 +547,14 @@ export default function ReposPage() {
           </div>
 
           {/* AI assessment */}
-          {stats.aiAnalysis && <AIScoreCard analysis={stats.aiAnalysis} />}
+          {stats.aiAnalysis && <Reveal><AIScoreCard analysis={stats.aiAnalysis} /></Reveal>}
 
           {/* Org stats */}
-          {stats.orgStats && <OrgStatsRow stats={stats.orgStats} />}
+          {stats.orgStats && <Reveal><OrgStatsRow stats={stats.orgStats} /></Reveal>}
 
           {/* Repos grid */}
           {stats.repos.length > 0 && (
-            <div className="mb-8">
+            <Reveal className="mb-8">
               <h2 className="text-[16px] font-semibold text-[var(--ink)] mb-3 flex items-center gap-2">
                 <Package size={14} className="text-[var(--ink-3)]" />
                 Repositories
@@ -564,22 +564,22 @@ export default function ReposPage() {
                   <RepoCard key={repo.id} repo={repo} index={i} />
                 ))}
               </div>
-            </div>
+            </Reveal>
           )}
 
           {/* Contributors */}
-          <div className="mb-2">
+          <Reveal className="mb-2">
             <h2 className="text-[16px] font-semibold text-[var(--ink)] mb-3 flex items-center gap-2">
               <Users size={14} className="text-[var(--ink-3)]" />
               Contributors
             </h2>
             <ContributorsTable members={stats.members} />
-          </div>
+          </Reveal>
         </>
       )}
 
       {/* Branch assignments */}
-      <BranchAssignmentsCard />
+      <Reveal><BranchAssignmentsCard /></Reveal>
     </>
   );
 }

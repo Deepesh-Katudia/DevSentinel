@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { HorizonHero } from "@/components/motion/horizon-hero";
+import { Reveal } from "@/components/motion/reveal";
 import InteractiveHoverButton from "@/components/ui/interactive-hover-button";
 import { StatusBadge } from "@/components/ui/badge";
 import type { Incident } from "@/types";
@@ -49,25 +51,25 @@ export default function IncidentsPage() {
 
   return (
     <>
-      <div className="mb-6 flex items-center justify-between">
-        <div>
-          <h1 className="text-[28px] font-serif font-bold text-[var(--ink)]">Incidents</h1>
-          <p className="text-[14px] text-[var(--ink-4)] mt-1">All production incidents tracked by DevSentinel</p>
-        </div>
-        <InteractiveHoverButton
-          text="Create test incident"
-          loadingText="Creating…"
-          successText="Created!"
-          isLoading={creating}
-          onClick={createTestIncident}
-          className="h-9 min-w-0 px-4 text-[13px] rounded-lg"
-        />
-      </div>
+      <HorizonHero
+        lines={["Incidents"]}
+        subtitle="All production incidents tracked by DevSentinel"
+        actions={
+          <InteractiveHoverButton
+            text="Create test incident"
+            loadingText="Creating…"
+            successText="Created!"
+            isLoading={creating}
+            onClick={createTestIncident}
+            className="h-9 min-w-0 px-4 text-[13px] rounded-lg"
+          />
+        }
+      />
 
       {isLoading ? (
         <div className="text-[13px] text-[var(--ink-4)] py-8 text-center">Loading…</div>
       ) : incidents.length === 0 ? (
-        <div className="bg-[#f2ece5] border border-[var(--border)] rounded-[10px] p-8 text-center">
+        <Reveal className="bg-[#f2ece5] border border-[var(--border)] rounded-[10px] p-8 text-center">
           <p className="text-[14px] text-[var(--ink-3)] mb-4">No incidents yet.</p>
           <InteractiveHoverButton
             text="Create your first test incident"
@@ -77,7 +79,7 @@ export default function IncidentsPage() {
             onClick={createTestIncident}
             className="h-9 min-w-0 px-5 text-[13px] rounded-lg"
           />
-        </div>
+        </Reveal>
       ) : (
         <div className="bg-[#f2ece5] border border-[var(--border)] rounded-[10px] shadow-sm overflow-hidden">
           <table className="w-full">
@@ -95,8 +97,9 @@ export default function IncidentsPage() {
                 <motion.tr
                   key={inc.id}
                   initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: i * 0.05 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: (i % 6) * 0.05, duration: 0.4 }}
                   className="border-b border-[var(--surface)] last:border-0 hover:bg-[var(--surface)] transition-colors"
                 >
                   <td className="px-5 py-3.5">

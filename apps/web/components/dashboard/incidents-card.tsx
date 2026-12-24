@@ -93,7 +93,8 @@ export function IncidentsCard({ incidents, mttrTrend }: IncidentsCardProps) {
                   } cursor-pointer transition-opacity`}
                   style={{ opacity: hoveredBar === i ? 1 : 0.7 }}
                   initial={{ scaleY: 0, originY: 1 }}
-                  animate={{ scaleY: 1 }}
+                  whileInView={{ scaleY: 1 }}
+                  viewport={{ once: true }}
                   transition={{ delay: 0.4 + i * 0.04, duration: 0.3 }}
                 />
               </div>

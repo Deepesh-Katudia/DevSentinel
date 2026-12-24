@@ -169,7 +169,8 @@ export function TeamQualityCard({ prs }: TeamQualityCardProps) {
               <motion.tr
                 key={m.memberId}
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
                 transition={{ delay: 0.1 + i * 0.06 }}
                 className="border-b border-[var(--surface)] last:border-0"
               >
@@ -188,7 +189,8 @@ export function TeamQualityCard({ prs }: TeamQualityCardProps) {
                     <motion.div
                       className="h-full rounded bg-[var(--graph)]"
                       initial={{ width: 0 }}
-                      animate={{ width: `${m.avgScore}%` }}
+                      whileInView={{ width: `${m.avgScore}%` }}
+                      viewport={{ once: true }}
                       transition={{
                         delay: 0.3 + i * 0.08,
                         duration: 0.5,

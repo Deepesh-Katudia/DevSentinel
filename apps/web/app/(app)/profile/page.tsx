@@ -6,6 +6,8 @@ import { createClient } from "@/lib/supabase/client";
 import { apiFetch } from "@/lib/api";
 import { useMyGitHubActivity } from "@/hooks/use-api";
 import { Button } from "@/components/ui/button";
+import { HorizonHero } from "@/components/motion/horizon-hero";
+import { Reveal } from "@/components/motion/reveal";
 import { Building2, User, ShieldCheck } from "lucide-react";
 
 const PLAN_LABELS: Record<string, string> = {
@@ -65,11 +67,12 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="max-w-xl mx-auto space-y-6 py-4">
-      <h1 className="text-[24px] font-serif font-bold text-[var(--ink)]">Profile</h1>
+    <>
+      <HorizonHero lines={["Profile"]} subtitle="Your details and organisation" />
+      <div className="max-w-xl mx-auto space-y-6">
 
       {/* Avatar + identity */}
-      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[14px] p-6">
+      <Reveal className="bg-[var(--surface)] border border-[var(--border)] rounded-[14px] p-6">
         <div className="flex items-center gap-4 mb-6">
           <span className="w-16 h-16 rounded-full bg-[var(--ink)] text-[var(--bg)] text-[24px] font-bold flex items-center justify-center select-none flex-shrink-0">
             {initials}
@@ -128,10 +131,10 @@ export default function ProfilePage() {
             </Button>
           </div>
         </div>
-      </div>
+      </Reveal>
 
       {/* Organisation */}
-      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[14px] p-6">
+      <Reveal className="bg-[var(--surface)] border border-[var(--border)] rounded-[14px] p-6">
         <div className="flex items-center gap-2 mb-4">
           <Building2 size={15} className="text-[var(--ink-3)]" />
           <h2 className="text-[15px] font-semibold text-[var(--ink)]">Organisation</h2>
@@ -174,7 +177,8 @@ export default function ProfilePage() {
             </Button>
           </div>
         )}
+      </Reveal>
       </div>
-    </div>
+    </>
   );
 }

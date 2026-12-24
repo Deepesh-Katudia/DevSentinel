@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/components/auth/auth-provider";
 import { useOrg } from "@/contexts/org-context";
 import { StatsRow } from "@/components/dashboard/stats-row";
+import { DashboardHero } from "@/components/dashboard/dashboard-hero";
+import { ScrollRise } from "@/components/motion/scroll-rise";
 import { PRReviewsCard } from "@/components/dashboard/pr-reviews-card";
 import { IncidentsCard } from "@/components/dashboard/incidents-card";
 import { TeamQualityCard } from "@/components/dashboard/team-quality-card";
@@ -752,6 +754,22 @@ export default function DashboardPage() {
 
   return (
     <>
+      <DashboardHero
+        orgName={org.name}
+        isLoading={loading}
+        activeIncidents={stats.activeIncidents}
+        prsReviewed={stats.prsReviewed}
+      />
+
+      {/* The stats overlap the hero's horizon; banners follow so they never push it down. */}
+      <div className="relative z-10 -mt-16">
+        {loading ? (
+          <div className="text-[13px] text-[var(--ink-4)] py-8 text-center">Loading…</div>
+        ) : (
+          <StatsRow stats={stats} />
+        )}
+      </div>
+
       <InvitationBanner />
 
       {/* New-report notification */}
@@ -759,36 +777,37 @@ export default function DashboardPage() {
         <WeeklyReportBanner reportId={weeklyReport.id} generatedAt={weeklyReport.generatedAt} orgId={org.id} />
       )}
 
-      {/* ── Live dashboard ── */}
-      <div className="mb-6">
-        <h1 className="text-[28px] font-serif font-bold text-[var(--ink)]">Team Dashboard</h1>
-        <p className="text-[14px] text-[var(--ink-4)] mt-1">Real-time code quality and incident intelligence</p>
-      </div>
-
-      {loading ? (
-        <div className="text-[13px] text-[var(--ink-4)] py-8 text-center">Loading…</div>
-      ) : (
+      {!loading && (
         <>
-          <StatsRow stats={stats} />
           <div className="grid grid-cols-2 gap-5 mb-5">
-            <PRReviewsCard prs={prs.slice(0, 5)} />
-            <IncidentsCard incidents={incidents.filter((i) => i.status === "active").slice(0, 4)} mttrTrend={mttrTrend} />
+            <ScrollRise fromX={-70}>
+              <PRReviewsCard prs={prs.slice(0, 5)} />
+            </ScrollRise>
+            <ScrollRise fromX={70}>
+              <IncidentsCard incidents={incidents.filter((i) => i.status === "active").slice(0, 4)} mttrTrend={mttrTrend} />
+            </ScrollRise>
           </div>
-          <TeamQualityCard prs={prs} />
+          <ScrollRise>
+            <TeamQualityCard prs={prs} />
+          </ScrollRise>
 
-          <WeeklyReportsTable
-            reports={weeklyReports}
-            isAdmin={isAdmin}
-            triggering={triggering}
-            generateDisabled={generateDisabled}
-            generateLabel={generateLabel}
-            generateLocked={generateLocked}
-            lockSource={lockSource}
-            daysLeftFn={daysLeft}
-            onGenerate={handleGenerate}
-          />
+          <ScrollRise>
+            <WeeklyReportsTable
+              reports={weeklyReports}
+              isAdmin={isAdmin}
+              triggering={triggering}
+              generateDisabled={generateDisabled}
+              generateLabel={generateLabel}
+              generateLocked={generateLocked}
+              lockSource={lockSource}
+              daysLeftFn={daysLeft}
+              onGenerate={handleGenerate}
+            />
+          </ScrollRise>
 
-          <BranchAssignmentsCard />
+          <ScrollRise>
+            <BranchAssignmentsCard />
+          </ScrollRise>
         </>
       )}
     </>

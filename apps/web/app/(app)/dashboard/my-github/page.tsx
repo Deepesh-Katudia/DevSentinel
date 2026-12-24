@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
+import { HorizonHero } from "@/components/motion/horizon-hero";
+import { Reveal } from "@/components/motion/reveal";
 import {
   GitBranch, GitPullRequest, AlertTriangle, TrendingUp, GitMerge,
   GitCommit, Users, Plus, X, Info, RefreshCw,
@@ -181,14 +183,10 @@ export default function MyGitHubPage() {
 
   return (
     <>
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-[28px] font-serif font-bold text-[var(--ink)]">My GitHub</h1>
-          <p className="text-[14px] text-[var(--ink-4)] mt-1">
-            Pick the branches you work on and see their activity, quality, and your commits.
-          </p>
-        </div>
-      </div>
+      <HorizonHero
+        lines={["My GitHub"]}
+        subtitle="Pick the branches you work on and see their activity, quality, and your commits."
+      />
 
       {/* GitHub username hint (optional — only needed for commit attribution) */}
       {!data?.githubLogin && (
@@ -203,7 +201,7 @@ export default function MyGitHubPage() {
       )}
 
       {/* Branch picker */}
-      <div className="bg-[#f2ece5] border border-[var(--border)] rounded-[10px] p-4 mb-6">
+      <Reveal className="bg-[#f2ece5] border border-[var(--border)] rounded-[10px] p-4 mb-6">
         <div className="flex items-center justify-between mb-3 gap-3">
           <h2 className="text-[13px] font-semibold text-[var(--ink)] flex items-center gap-2">
             <Plus size={13} className="text-[var(--ink-3)]" />
@@ -260,7 +258,7 @@ export default function MyGitHubPage() {
           </button>
         </div>
         {pickerError && <p className="text-[11px] text-[var(--neg)] mt-2">{pickerError}</p>}
-      </div>
+      </Reveal>
 
       {/* Tracked branch chips */}
       {tracked.length > 0 && (
@@ -295,11 +293,11 @@ export default function MyGitHubPage() {
 
       {/* Empty state when no tracked branches */}
       {tracked.length === 0 && (
-        <div className="bg-[#f2ece5] border border-[var(--border)] rounded-[10px] p-10 text-center">
+        <Reveal className="bg-[#f2ece5] border border-[var(--border)] rounded-[10px] p-10 text-center">
           <GitBranch size={28} className="mx-auto mb-3 text-[var(--ink-3)]" />
           <p className="text-[14px] font-semibold text-[var(--ink)] mb-1">No branches tracked yet</p>
           <p className="text-[12px] text-[var(--ink-3)]">Use the picker above to choose a branch you work on.</p>
-        </div>
+        </Reveal>
       )}
 
       {/* Selected branch detail */}
@@ -330,7 +328,8 @@ export default function MyGitHubPage() {
                   <motion.div
                     key={s.label}
                     initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
                     transition={{ delay: i * 0.07 }}
                     className="bg-[#f2ece5] border border-[var(--border)] rounded-[10px] p-4 shadow-sm"
                   >
@@ -345,7 +344,7 @@ export default function MyGitHubPage() {
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                 {/* PRs + Commits */}
-                <div className="lg:col-span-2 space-y-6">
+                <Reveal className="lg:col-span-2 space-y-6">
                   <div>
                     <h3 className="text-[14px] font-semibold text-[var(--ink)] mb-3 flex items-center gap-2">
                       <GitPullRequest size={14} className="text-[var(--ink-3)]" /> Pull Requests on this branch
@@ -428,10 +427,10 @@ export default function MyGitHubPage() {
                       </div>
                     )}
                   </div>
-                </div>
+                </Reveal>
 
                 {/* Engineers on this branch */}
-                <div>
+                <Reveal delay={0.1}>
                   <h3 className="text-[14px] font-semibold text-[var(--ink)] mb-3 flex items-center gap-2">
                     <Users size={14} className="text-[var(--ink-3)]" /> Engineers on this branch
                   </h3>
@@ -455,7 +454,7 @@ export default function MyGitHubPage() {
                       ))}
                     </div>
                   )}
-                </div>
+                </Reveal>
               </div>
             </>
           ) : (

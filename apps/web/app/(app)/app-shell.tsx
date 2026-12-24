@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { MotionConfig } from "framer-motion";
 import { AppNav } from "@/components/layout/app-nav";
 import { Footer } from "@/components/ui/footer";
 import { OrgProvider, useOrg } from "@/contexts/org-context";
@@ -40,15 +41,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <SWRProvider>
       <OrgProvider>
-        <div className="min-h-screen flex flex-col bg-[var(--bg)]">
-          <AppNav />
-          <OrgGuard>
-            <main className="flex-1 max-w-6xl mx-auto w-full px-8 py-8">
-              {children}
-            </main>
-          </OrgGuard>
-          <Footer />
-        </div>
+        <MotionConfig reducedMotion="user">
+          <div className="min-h-screen flex flex-col bg-[var(--bg)]">
+            <AppNav />
+            <OrgGuard>
+              {/* Trims full-bleed heroes to the scrollbar. Skipped on phones, where wide tables still need to pan. */}
+              <div className="flex flex-1 flex-col md:overflow-x-clip">
+                <main className="flex-1 max-w-6xl mx-auto w-full px-8 py-8">
+                  {children}
+                </main>
+              </div>
+            </OrgGuard>
+            <Footer />
+          </div>
+        </MotionConfig>
       </OrgProvider>
     </SWRProvider>
   );

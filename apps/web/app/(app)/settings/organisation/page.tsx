@@ -5,6 +5,7 @@ import {
   GitBranch, Bell, Shield, CreditCard,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { HorizonHero } from "@/components/motion/horizon-hero";
 import { useSearchParams } from "next/navigation";
 import { useOrg } from "@/contexts/org-context";
 import { useAuth } from "@/components/auth/auth-provider";
@@ -544,12 +545,10 @@ export default function OrganisationSettingsPage() {
   return (
     <>
       {/* Header */}
-      <div className="mb-5">
-        <h1 className="text-[28px] font-serif font-bold text-[var(--ink)]">Organisation</h1>
-        <p className="text-[14px] text-[var(--ink-4)] mt-1">
-          Manage your organisation details, members, and settings
-        </p>
-      </div>
+      <HorizonHero
+        lines={["Organisation"]}
+        subtitle="Manage your organisation details, members, and settings"
+      />
 
       {/* Tab bar */}
       <div className="flex gap-0.5 border-b border-[var(--border)] mb-6 -mx-0.5 px-0.5">
